@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {% block title_page %} Fashion | Shopping {% endblock %}</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="{% static 'styleone.css' %}">
+    {% block style_content %}
+    
+    {% endblock %}
+
+
+
+</head>
+<body>
+
+      <header class="site-header">
+        <nav class="navbar">
+
+            <!-- Logo -->
+            <a href="#" class="logo">
+                Fashion Shopping<span>.</span>
+            </a>
+
+            <!-- Navigation Links -->
+            <ul class="nav-links">
+                <li><a href="#tshirts">T-shirt</a></li>
+                <li><a href="#watches">To Watch</a></li>
+                <li><a href="#shoes">Shoes</a></li>
+                <li><a href="#accessories">Accessories</a></li>
+            </ul>
+
+            <!-- Shop Button -->
+            <a href="#shop" class="shop-link">
+                Shop Now <span>→</span>
+            </a>
+
+        </nav>
+    </header>
+    {% block main_content %}
+    {% endblock %}
+    {% block hero_content %} 
+    {% endblock %}
+
+</body>
+</html>

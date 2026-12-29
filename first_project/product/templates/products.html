@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products</title>
+    <link rel="stylesheet" href="{% static 'style.css'%}">
+</head>
+<body>
+    <h1>Find your style....</h1>
+    <h2>Hello, {{ request.user.username }}</h2>
+    <form method="post" action="{% url 'logout_view' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    <h1>All products</h1>
+    <br>
+    <!-- <h2>{{name}}</h2>
+    <h2>{{brand}}</h2>
+    <h2>{{price}}</h2> -->
+    <!-- <h2>{{product}}</h2> -->
+    <!-- <h2>{{product.0}}</h2> -->
+    <!-- <h2>{% for prod in product %}</h2>
+    <h3>{{prod}}</h3>
+    <h2>{% endfor %}</h2> -->
+    <h2>{% for prod in products %}</h2>
+    <img src="{{ prod.thumnail}}" alt="unable to load">
+    <h3>{{prod.title}}</h3>
+    <h3>{{prod.brand}}</h3>
+    <!-- <h3>{{prod.description}}</h3> -->
+    <h3> ₹ {{prod.price}}</h3>
+    <h3>{{prod.stock}}</h3>
+    <h2>{% endfor %}</h2>
+
+
+
+
+</body>
+</html>

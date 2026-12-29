@@ -1,0 +1,50 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bewakoof Fashion Store</title>
+
+    <link rel="stylesheet"
+          href="{% static 'bewakoof.css' %}">
+</head>
+
+<body>
+
+    <header>
+        <h1>BEWAKOOF</h1>
+        <h3>Doomsday Collection</h3>
+    </header>
+
+    <div class="container">
+
+        {% for item in product %}
+
+        <div class="product-card">
+
+            <img src="https://imgs.search.brave.com/IX1L8HzKfAZY71jvfCpLQ48ds8fY44jNn8WWmOHBS5s/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/dXJiYW5vZmFzaGlv/bi5jb20vY2RuL3No/b3AvZmlsZXMvcG9s/b3NvbC0wMS13aGl0/ZS0yLmpwZz92PTE3/NDgyNTg4ODM" alt="{{ item.name }}">
+
+            <div class="details">
+
+                <h3>{{ item.name }}</h3>
+
+                <p>Brand: {{ item.brand }}</p>
+
+                <h2>₹{{ item.price }}</h2>
+
+                <p>Rating: ⭐ {{ item.rating.rate }}</p>
+
+                <a href="{{ item.url }}" target="_blank">
+                    View Product
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</body>
+</html>

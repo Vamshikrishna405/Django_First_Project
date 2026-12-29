@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body{
+            color: aliceblue;
+            background-color: black;
+        }
+        input{
+            border-radius: 8px;
+            border: 2px thick chocolate;
+        }
+        a{
+            color: #19d215;
+        }
+    </style>
+</head>
+<body>
+    
+    <form method="post">
+        {% csrf_token %}
+        Username <input type="text" name="username"><br>
+        <br>
+        Password <input type="password" name="password"><br>
+        <input type="submit" value="Login"><br>
+    </form>
+     <a href="{% url 'signup_view' %}">if new user? /  click here for sign up</a>
+</body>
+</html>
